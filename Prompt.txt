@@ -1,0 +1,25 @@
+Recreate the Training 2026 dashboard shown in the attached uiTask.mp4 in one pass. Return a complete dashboard using HTML, CSS, vanilla JavaScript, and local assets. Use CSS Grid on the body and semantic elements for the layout with at most two div elements. Keep the source compact and readable. Do not use remote model assets, iframes, or video.
+
+Use a clean white toolbar with a graduation-cap logo, Training 2026 branding, and Arabic, Add content, and Clear content controls. Place a compact, two-row deep-navy topic navigation directly below the toolbar, with bright icons and a clear active state. Follow it with a short welcome heading, two equal demonstration cards, a readable lesson area, and a footer. Use a cool light-gray canvas with teal and aqua accents. Include Dashboard, HTML Editor, CSS Styles, JS Console, Components, Templates, Snippets, Projects, Live Preview, Responsive Design, Color Palette, Typography, Animations, Debugger, and Settings. Center the CSS Animation title over drifting translucent teal shapes in the first panel. In the second panel, load the local 3D heart model from `assets/human-heart.gltf` with its local mesh and texture files. Display it on a charcoal background, enable user rotation and gentle automatic rotation, and add a subtle double-beat pulse. Use a local poster while the model loads. Do not use a video or iframe; respect reduced-motion preferences. Under the demos, add an independently scrollable white article titled HTML, CSS & JavaScript, with colored HTML, CSS, and JS badges and a short explanation of how they work together. Include a footer with Bashar Kanaan and the placeholder [University ID].
+
+Add content and the floating red plus button should each append a numbered Update row inside the header, expanding the header in the grid. Each row should be individually removable. Clear content should remove all updates and reset numbering. The language control should switch English and Arabic interface labels, mirror the layout with RTL, and keep the lesson text in English. Make the page usable on narrow screens, with native accessible buttons and reduced-motion support. Output the complete file.
+
+## Design refinement prompts
+
+Use these prompts to iterate on the refreshed dashboard while keeping its current interactions and standalone-file requirement.
+
+### 1. Refine the visual system
+
+Improve the Training 2026 dashboard into a polished learning workspace. Use a cool light-gray canvas, a compact deep-navy topic bar below the white toolbar, teal and aqua accents, soft borders, rounded cards, subtle shadows, and a clear type scale. Keep the existing CSS animation, interactive 3D heart model with a smooth double-beat pulse, lesson content, footer, and all current functionality. Avoid excessive gradients, decoration, or remote model assets.
+
+### 2. Improve responsive behavior
+
+Refine the CSS Grid layout so the sidebar and two demonstration cards feel balanced on desktop, the topic navigation becomes a horizontally scrollable strip on tablets, and the cards stack cleanly on narrow phones. Prevent horizontal page overflow, keep the lesson readable and independently scrollable where space allows, and make every control comfortable to tap.
+
+### 3. Polish the bilingual experience
+
+Review the English/Arabic toggle across the header, navigation, updates, and floating action button. Ensure all interface labels translate, the page direction and logical spacing mirror correctly in RTL, and the English lesson content remains unchanged. Keep focus indicators visible and avoid clipping translated labels.
+
+### 4. Tune motion and accessibility
+
+Make the CSS animation and anatomical-heart panel feel like one cohesive visual showcase. Keep motion subtle, preserve the reduced-motion preference, provide strong text contrast and keyboard focus states, and use semantic elements and accessible labels for interactive controls.

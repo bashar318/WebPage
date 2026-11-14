@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Training 2026</title>
+    <script
+      type="module"
+      src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"
+    ></script>
+    <style>
+      :root {
+        color-scheme: light;
+        --navy: #18304a;
+        --navy-dark: #102235;
+        --teal: #148d88;
+        --mint: #89d4c8;
+        --paper: #edf3f6;
+        --surface: #ffffff;
+        --ink: #1d2b3a;
+        --muted: #66788c;
+        --line: #dce5eb;
+        font-family:
+          Inter, "Segoe UI", "Noto Sans Arabic", system-ui, sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        height: 100vh;
+        height: 100dvh;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto auto auto minmax(250px, 34vh) minmax(0, 1fr) auto;
+        grid-template-areas:
+          "header header"
+          "nav nav"
+          "welcome welcome"
+          "animation heart"
+          "lesson lesson"
+          "footer footer";
+        background: var(--paper);
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      main:focus-visible {
+        outline: 3px solid var(--teal);
+        outline-offset: 3px;
+      }
+      header {
+        grid-area: header;
+        position: relative;
+        z-index: 1;
+        color: var(--ink);
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 4px 20px #18304a10;
+      }
+      .toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.8rem 1.5rem;
+        padding: 0.9rem 1.6rem;
+      }
+      h1 {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        margin: 0;
+        font-size: 1.12rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+      }
+      .logo {
+        padding: 0.38rem;
+        background: var(--teal);
+        color: white;
+        border-radius: 0.75rem;
+      }
+      .toolbar > section {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+      .toolbar button,
+      #updates button {
+        border: 1px solid var(--line);
+        border-radius: 0.7rem;
+        background: #f4f8fa;
+        padding: 0.55rem 0.8rem;
+        transition:
+          background-color 160ms ease,
+          transform 160ms ease;
+      }
+      .toolbar button {
+        font-size: 0.84rem;
+        font-weight: 600;
+      }
+      .toolbar button:hover,
+      #updates button:hover {
+        background: #e2f2f1;
+        color: var(--navy-dark);
+        transform: translateY(-1px);
+      }
+      #updates {
+        display: grid;
+        gap: 0.4rem;
+        margin: 0;
+        padding: 0 1.6rem 0.8rem;
+        list-style: none;
+        max-height: 26dvh;
+        overflow: auto;
+      }
+      #updates li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.45rem 0.7rem;
+        border: 1px solid var(--line);
+        border-radius: 0.65rem;
+        background: #f4f8fa;
+        color: var(--ink);
+        font-size: 0.84rem;
+      }
+      #updates button {
+        padding: 0.18rem 0.55rem;
+        line-height: 1.2;
+      }
+      nav {
+        grid-area: nav;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+        align-content: center;
+        gap: 0.25rem 0.4rem;
+        max-height: 8.5rem;
+        overflow: auto;
+        padding: 0.55rem 1rem;
+        border-bottom: 1px solid #28465c;
+        background: var(--navy-dark);
+      }
+      .nav-label {
+        grid-column: 1 / -1;
+        margin: 0;
+        padding: 0 0.75rem;
+        color: var(--mint);
+        font-size: 0.66rem;
+        font-weight: 750;
+        letter-spacing: 0.14em;
+      }
+      nav a,
+      nav span.item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-height: 2.4rem;
+        margin: 0;
+        padding: 0.45rem 0.65rem;
+        border-radius: 0.65rem;
+        color: #dce7f0;
+        font-size: 0.78rem;
+        font-weight: 550;
+        text-decoration: none;
+        transition:
+          background-color 160ms ease,
+          color 160ms ease,
+          transform 160ms ease;
+      }
+      nav a:hover {
+        color: white;
+        background: #203a53;
+      }
+      nav .item[aria-current="page"] {
+        color: white;
+        background: #23465d;
+        border-inline-start: 3px solid var(--mint);
+        padding-inline-start: calc(0.65rem - 3px);
+        font-weight: 700;
+      }
+      .welcome {
+        grid-area: welcome;
+        display: flex;
+        align-items: center;
+        padding: 0.75rem 1.6rem;
+      }
+      .welcome hgroup {
+        margin: 0;
+      }
+      .welcome-kicker {
+        margin: 0 0 0.25rem;
+        color: var(--teal);
+        font-size: 0.65rem;
+        font-weight: 750;
+        letter-spacing: 0.14em;
+      }
+      .welcome h2 {
+        margin: 0;
+        color: var(--navy);
+        font-size: clamp(1.25rem, 2vw, 1.7rem);
+        letter-spacing: -0.035em;
+      }
+      .welcome-note {
+        margin: 0.15rem 0 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+      .icon {
+        display: grid;
+        place-items: center;
+        flex: 0 0 1.4rem;
+        color: #84d9ce;
+        font-size: 1rem;
+        filter: brightness(1.2);
+      }
+      .animation,
+      .heart {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-width: 0;
+        min-height: 0;
+        margin: 1rem 0.55rem 0.55rem;
+        overflow: hidden;
+        border: 1px solid #dce8ee;
+        border-radius: 1.15rem;
+        box-shadow: 0 12px 30px #18304a0d;
+      }
+      .animation {
+        grid-area: animation;
+        color: white;
+        background:
+          radial-gradient(ellipse at 50% 120%, #61d5c480, transparent 52%),
+          linear-gradient(145deg, #167f83, #183d59 78%);
+      }
+      .heart figcaption {
+        position: absolute;
+        inset-block-start: 1rem;
+        inset-inline-start: 1.1rem;
+        z-index: 1;
+        color: #ffffffc9;
+        font-size: 0.64rem;
+        font-weight: 750;
+        letter-spacing: 0.14em;
+      }
+      .animation hgroup {
+        z-index: 1;
+        margin: 0;
+        padding: 1rem;
+        text-align: center;
+      }
+      .animation h2 {
+        margin: 0.35rem 0 0;
+        font-size: clamp(1.35rem, 2.2vw, 2rem);
+        letter-spacing: -0.035em;
+        text-shadow: 0 2px 16px #10223555;
+      }
+      .panel-kicker,
+      .panel-note {
+        margin: 0;
+      }
+      .panel-kicker {
+        color: #ffffffc9;
+        font-size: 0.64rem;
+        font-weight: 750;
+        letter-spacing: 0.14em;
+      }
+      .panel-note {
+        margin-top: 0.45rem;
+        color: #d3f6f0;
+        font-size: 0.8rem;
+      }
+      .animation i {
+        position: absolute;
+        inset: var(--y) auto auto var(--x);
+        width: var(--size);
+        aspect-ratio: 1;
+        border-radius: 5% 30%;
+        background: #fff2;
+        animation: drift 12s ease-in-out infinite alternate;
+        animation-delay: var(--delay);
+      }
+      .animation i:nth-of-type(even) {
+        background: transparent;
+        border: 0.15em solid #fff4;
+      }
+      @keyframes drift {
+        from {
+          transform: translate(-35%, 20%) rotate(-12deg);
+        }
+        to {
+          transform: translate(80%, -30%) rotate(18deg);
+        }
+      }
+      .heart {
+        grid-area: heart;
+        margin-inline-start: 0.55rem;
+        border-color: #3a3b3d;
+        background:
+          radial-gradient(ellipse at 50% 48%, #383a3c 0, #292a2c 60%, transparent 100%),
+          linear-gradient(145deg, #252628, #1d1e20);
+        box-shadow: 0 12px 30px #10121430;
+      }
+      .heart figcaption {
+        color: #ffffffc9;
+      }
+      .heart-stage {
+        display: grid;
+        place-items: center;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+      }
+      .heart-art {
+        display: block;
+        width: min(82%, 350px);
+        height: 100%;
+        min-height: 0;
+        transform-origin: center 53%;
+        animation: heart-beat 1.6s ease-in-out infinite;
+        will-change: transform;
+        filter: drop-shadow(0 18px 22px #0008);
+        --poster-color: transparent;
+        --progress-bar-color: #89d4c8;
+        cursor: grab;
+      }
+      .heart-art:not(:defined) > img[slot="poster"] {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .heart-art:active {
+        cursor: grabbing;
+      }
+      @keyframes heart-beat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        8% {
+          transform: scale(1.025);
+        }
+        15% {
+          transform: scale(1);
+        }
+        24% {
+          transform: scale(1.015);
+        }
+        32% {
+          transform: scale(1);
+        }
+      }
+      main {
+        grid-area: lesson;
+        min-height: 0;
+        margin: 0.55rem 0.55rem 0.8rem;
+        overflow: auto;
+        padding: clamp(1.2rem, 3vw, 2.2rem);
+        border: 1px solid var(--line);
+        border-radius: 1.15rem;
+        background: var(--surface);
+        box-shadow: 0 12px 30px #4e28200b;
+        line-height: 1.65;
+        scrollbar-color: #b4c6d2 transparent;
+      }
+      main > h2 {
+        margin: 0 0 0.55rem;
+        color: var(--navy);
+        font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+        letter-spacing: -0.045em;
+        line-height: 1.2;
+      }
+      main > p:first-of-type {
+        max-width: 68ch;
+        margin: 0 0 1.6rem;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+      main h3 {
+        margin: 1.25rem 0 0.55rem;
+        color: #364f63;
+        font-size: 0.92rem;
+      }
+      .topic {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: 0;
+        padding: 0.75rem;
+        border: 1px solid #e3ebef;
+        border-radius: 0.85rem;
+        background: #f7fafb;
+        color: #53697c;
+        font-size: 0.9rem;
+      }
+      .badge {
+        flex: 0 0 3.7rem;
+        height: 3.7rem;
+        display: grid;
+        place-items: center;
+        border-radius: 0.8rem;
+        background: var(--ink);
+        color: white;
+        font:
+          bold 1.05rem system-ui,
+          sans-serif;
+        box-shadow: 0 5px 12px #18304a1c;
+      }
+      .badge.js {
+        color: #1d2b3a;
+      }
+      footer {
+        grid-area: footer;
+        padding: 0.75rem 1rem;
+        color: var(--muted);
+        text-align: center;
+        font-size: 0.72rem;
+      }
+      #quick-add {
+        position: fixed;
+        inset-inline-end: 1.35rem;
+        bottom: 1.1rem;
+        z-index: 2;
+        display: grid;
+        place-items: center;
+        width: 3.1rem;
+        height: 3.1rem;
+        border: 0;
+        border-radius: 1rem;
+        background: var(--teal);
+        color: white;
+        font:
+          1.65rem system-ui,
+          sans-serif;
+        box-shadow: 0 8px 20px #148d8840;
+        transition:
+          transform 160ms ease,
+          background-color 160ms ease;
+      }
+      #quick-add:hover {
+        transform: translateY(-3px);
+        background: var(--navy);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+      @media (max-width: 700px) {
+        body {
+          height: auto;
+          min-height: 100dvh;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-template-rows: auto auto auto 14rem minmax(22rem, auto) auto;
+          grid-template-areas:
+            "header header"
+            "nav nav"
+            "welcome welcome"
+            "animation heart"
+            "lesson lesson"
+            "footer footer";
+        }
+        .toolbar {
+          padding: 0.8rem 1rem;
+        }
+        .welcome {
+          padding: 0.7rem 1rem 0.45rem;
+        }
+        .toolbar > section {
+          flex-wrap: wrap;
+        }
+        nav {
+          display: flex;
+          max-height: none;
+          gap: 0.3rem;
+          overflow-x: auto;
+          padding: 0.55rem 0.7rem;
+          border-inline-end: 0;
+          border-bottom: 1px solid var(--line);
+          scrollbar-width: thin;
+        }
+        .nav-label {
+          display: none;
+        }
+        nav a,
+        nav span.item {
+          flex: 0 0 auto;
+          min-height: 2.4rem;
+          margin: 0;
+          padding: 0.5rem 0.65rem;
+          white-space: nowrap;
+        }
+        .animation,
+        .heart {
+          margin: 0.7rem 0.35rem 0.3rem;
+          border-radius: 1rem;
+        }
+        .heart {
+          margin-inline-start: 0.35rem;
+        }
+        main {
+          padding: 0.85rem 1rem 0.55rem;
+        }
+        #quick-add {
+          inset-inline-end: 0.9rem;
+          bottom: 0.9rem;
+        }
+      }
+      @media (max-width: 480px) {
+        body {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: auto auto auto 13rem 13rem minmax(22rem, auto) auto;
+          grid-template-areas:
+            "header"
+            "nav"
+            "welcome"
+            "animation"
+            "heart"
+            "lesson"
+            "footer";
+        }
+        .toolbar {
+          align-items: flex-start;
+        }
+        .toolbar > section {
+          width: 100%;
+        }
+        .toolbar button {
+          flex: 1 1 auto;
+          padding-inline: 0.55rem;
+          font-size: 0.78rem;
+        }
+        .heart {
+          margin-inline-start: 0.35rem;
+          margin-inline-end: 0.35rem;
+        }
+        .animation {
+          margin-inline-start: 0.35rem;
+          margin-inline-end: 0.35rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <section class="toolbar" aria-label="Dashboard toolbar">
+        <h1>
+          <svg
+            class="logo"
+            aria-hidden="true"
+            width="30"
+            height="30"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          >
+            <path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v5q6 5 12 0v-5m4-2v7" /></svg
+          ><span data-ar="تدريب 2026">Training 2026</span>
+        </h1>
+        <section aria-label="Page actions">
+          <button id="language" type="button">◎ العربية</button>
+          <button id="add" type="button" data-ar="+ أضف محتوى">
+            + Add content
+          </button>
+          <button id="clear" type="button" data-ar="امسح المحتوى">
+            ♧ Clear content
+          </button>
+        </section>
+      </section>
+      <ul id="updates" aria-live="polite"></ul>
+    </header>
+    <nav aria-label="Training topics">
+      <p class="nav-label" data-ar="مساحة التعلم">LEARNING SPACE</p>
+    </nav>
+    <section class="welcome" aria-label="Learning space introduction">
+      <hgroup>
+        <p class="welcome-kicker" data-ar="تدريب / 2026">TRAINING / 2026</p>
+        <h2 data-ar="مرحبًا بك في مساحة التعلم">Welcome to your learning space</h2>
+        <p class="welcome-note" data-ar="استكشف أساسيات الويب وتعلّمها من خلال التجربة.">
+          Explore the building blocks of the web and learn by experimenting.
+        </p>
+      </hgroup>
+    </section>
+    <section class="animation" aria-label="CSS animation demonstration">
+      <i
+        aria-hidden="true"
+        style="--x: -8%; --y: 52%; --size: 8rem; --delay: -2s"
+      ></i>
+      <i
+        aria-hidden="true"
+        style="
+          --x: 30%;
+          --y: 31%;
+          --size: clamp(6rem, 15vw, 15rem);
+          --delay: -5s;
+        "
+      ></i>
+      <i
+        aria-hidden="true"
+        style="--x: 12%; --y: -8%; --size: 10rem; --delay: -9s"
+      ></i>
+      <i
+        aria-hidden="true"
+        style="--x: 71%; --y: 24%; --size: 3rem; --delay: -3s"
+      ></i>
+      <i
+        aria-hidden="true"
+        style="--x: 58%; --y: 72%; --size: 6rem; --delay: -7s"
+      ></i>
+      <hgroup>
+        <p class="panel-kicker">CSS / MOTION STUDY</p>
+        <h2>CSS Animation</h2>
+        <p class="panel-note" data-ar="أشكال هندسية وحركة سلسة">
+          Shapes, motion &amp; a little experimentation
+        </p>
+      </hgroup>
+    </section>
+    <figure class="heart">
+      <figcaption data-ar="قلب بشري متحرك">HUMAN HEART / ANIMATION</figcaption>
+      <div class="heart-stage">
+        <model-viewer
+          class="heart-art"
+          src="assets/human-heart.gltf"
+          alt="Interactive, rotating 3D model of an anatomical human heart"
+          data-en-alt="Interactive, rotating 3D model of an anatomical human heart"
+          data-ar-alt="نموذج ثلاثي الأبعاد تفاعلي لقلب بشري تشريحي متحرك"
+          camera-controls
+          auto-rotate
+          rotation-per-second="9deg"
+          interaction-prompt="none"
+          shadow-intensity="1"
+          exposure="1.15"
+          poster="assets/human-heart-preview.jpg"
+        >
+          <img
+            slot="poster"
+            src="assets/human-heart-preview.jpg"
+            alt=""
+            aria-hidden="true"
+          />
+        </model-viewer>
+      </div>
+    </figure>
+    <main id="lesson" lang="en" tabindex="0">
+      <h2>HTML, CSS &amp; JavaScript</h2>
+      <p>
+        The web platform is built on three complementary technologies. Each has
+        a distinct job, and together they form every page you browse.
+      </p>
+      <h3 id="html">HTML</h3>
+      <p class="topic">
+        <strong class="badge" style="--ink: #d83f24">HTML</strong
+        ><span
+          >HTML gives a page its structure through headings, paragraphs, links,
+          images, and forms.</span
+        >
+      </p>
+      <h3 id="css">CSS</h3>
+      <p class="topic">
+        <strong class="badge" style="--ink: #2f44d9">CSS</strong
+        ><span
+          >CSS controls layout, color, spacing, and typography so the same page
+          can adapt to different screens.</span
+        >
+      </p>
+      <h3 id="javascript">JavaScript</h3>
+      <p class="topic">
+        <strong class="badge js" style="--ink: #f5dc42">JS</strong
+        ><span
+          >JavaScript responds to actions and updates the page, like adding an
+          Update row when you click the plus button.</span
+        >
+      </p>
+      <h3>How they work together</h3>
+      <p>
+        The browser reads the HTML to build the page, applies CSS to style it,
+        and runs JavaScript to handle interactions.
+      </p>
+    </main>
+    <footer>© 2026 Training 2026 · Bashar Kanaan · University ID:202404838</footer>
+    <button id="quick-add" type="button" aria-label="Add content">+</button>
+    <script>
+      const topics = [
+        ["Dashboard", "لوحة التحكم", "⊞", "#3469aa", "lesson"],
+        ["HTML Editor", "محرر HTML", "〈〉", "#187b62", "html"],
+        ["CSS Styles", "تنسيقات CSS", "✎", "#95661a", "css"],
+        ["JS Console", "وحدة JavaScript", "⊡", "#a6376f", "javascript"],
+        ["Components", "المكونات", "□", "#3469aa"],
+        ["Templates", "القوالب", "◫", "#187b62"],
+        ["Snippets", "مقتطفات", "▤", "#95661a"],
+        ["Projects", "المشاريع", "▱", "#a6376f"],
+        ["Live Preview", "المعاينة المباشرة", "◎", "#3469aa"],
+        ["Responsive Design", "التصميم المتجاوب", "▣", "#187b62"],
+        ["Color Palette", "لوحة الألوان", "◉", "#95661a"],
+        ["Typography", "الخطوط", "Aa", "#a6376f"],
+        ["Animations", "الحركات", "⊙", "#3469aa"],
+        ["Debugger", "مصحح الأخطاء", "☼", "#187b62"],
+        ["Settings", "الإعدادات", "⚙", "#95661a"],
+      ];
+      const byId = (id) => document.getElementById(id);
+      const nav = document.querySelector("nav");
+      for (const [english, arabic, icon, color, target] of topics) {
+        const item = document.createElement(target ? "a" : "span");
+        item.className = "item";
+        if (target) item.href = "#" + target;
+        if (english === "Dashboard") item.setAttribute("aria-current", "page");
+        item.innerHTML =
+          '<span class="icon" aria-hidden="true"></span><span></span>';
+        item.firstElementChild.textContent = icon;
+        item.firstElementChild.style.setProperty("--ink", color);
+        item.lastElementChild.textContent = english;
+        item.lastElementChild.dataset.ar = arabic;
+        nav.append(item);
+      }
+
+      const updates = byId("updates");
+      const translated = [...document.querySelectorAll("[data-ar]")];
+      const englishLabels = translated.map((element) => element.textContent);
+      let arabic = false;
+      let nextUpdate = 1;
+      const heartModel = document.querySelector("model-viewer");
+      const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+      const syncHeartMotion = () => {
+        heartModel.autoRotate = !motionPreference.matches;
+      };
+      customElements.whenDefined("model-viewer").then(syncHeartMotion);
+      motionPreference.addEventListener("change", syncHeartMotion);
+
+      function labelUpdate(row) {
+        const number = row.dataset.number;
+        row.firstElementChild.textContent =
+          (arabic ? "تحديث " : "Update ") + number;
+        row.lastElementChild.setAttribute(
+          "aria-label",
+          (arabic ? "احذف التحديث " : "Remove update ") + number,
+        );
+      }
+
+      function addUpdate() {
+        const row = document.createElement("li");
+        row.dataset.number = nextUpdate++;
+        row.innerHTML = '<span></span> <button type="button">×</button>';
+        labelUpdate(row);
+        row.lastElementChild.addEventListener("click", () => {
+          const neighbor = row.nextElementSibling || row.previousElementSibling;
+          row.remove();
+          (neighbor?.lastElementChild || byId("add")).focus();
+        });
+        updates.append(row);
+        updates.scrollTop = updates.scrollHeight;
+      }
+
+      byId("add").addEventListener("click", addUpdate);
+      byId("quick-add").addEventListener("click", addUpdate);
+      byId("clear").addEventListener("click", () => {
+        updates.replaceChildren();
+        nextUpdate = 1;
+      });
+      byId("language").addEventListener("click", () => {
+        arabic = !arabic;
+        document.documentElement.lang = arabic ? "ar" : "en";
+        document.documentElement.dir = arabic ? "rtl" : "ltr";
+        byId("language").textContent = arabic ? "◎ English" : "◎ العربية";
+        byId("quick-add").setAttribute(
+          "aria-label",
+          arabic ? "أضف محتوى" : "Add content",
+        );
+        translated.forEach((element, index) => {
+          element.textContent = arabic
+            ? element.dataset.ar
+            : englishLabels[index];
+        });
+        document.querySelectorAll("[data-ar-alt]").forEach((element) => {
+          element.setAttribute(
+            "alt",
+            arabic ? element.dataset.arAlt : element.dataset.enAlt,
+          );
+        });
+        for (const row of updates.children) labelUpdate(row);
+      });
+    </script>
+  </body>
+</html>
