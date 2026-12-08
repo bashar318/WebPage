@@ -5,6 +5,12 @@ A dashboard recreated from the course demo using CSS Grid and vanilla JavaScript
 **Student** Bashar Kanaan    
 **University ID** University ID: 202404838
 
+Evaluation: 
+7/10
+1. layout is not correct. 
+2. icons are not svgs. 
+3. animation is not what required. 
+
 ## Features
 
 - Responsive learning workspace with a two-row topic bar, welcome section, two animation panels, and a scrollable lesson on HTML, CSS, and JavaScript.
